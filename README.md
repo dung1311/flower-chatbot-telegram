@@ -1,18 +1,18 @@
 # Flower Chatbot
 
-Chatbot tu van hoa su dung:
-- Du lieu crawl tu website
+Chatbot tư vấn hoa sử dụng:
+- Dữ liệu crawl từ website
 - Vector search (FAISS + Sentence Transformers)
-- Gemini de sinh cau tra loi
-- Telegram Bot de giao tiep voi nguoi dung
+- Gemini để sinh câu trả lời
+- Telegram Bot để giao tiếp với người dùng
 
-## Yeu cau
+## Yêu cầu
 
 - Python 3.10+
-- Tao bot Telegram va lay token
+- Tạo bot Telegram và lấy token
 - Gemini API key
 
-## Cai dat
+## Cài đặt
 
 ```bash
 python -m venv .venv
@@ -20,47 +20,47 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Tao file `.env` o thu muc goc:
+Tạo file `.env` ở thư mục gốc:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
 TELEGRAM_BOT_TOKEN=your_telegram_bot_token
 ```
 
-## Quy trinh chay (3 buoc)
+## Quy trình chạy (3 bước)
 
-### Buoc 1: Crawl du lieu
+### Bước 1: Crawl dữ liệu
 
 ```bash
 python crawler/crawl.py
 ```
 
-Sau buoc nay se tao file `hoa_data.json`.
+Sau bước này sẽ tạo file `hoa_data.json`.
 
-### Buoc 2: Build database (FAISS)
+### Bước 2: Build database (FAISS)
 
 ```bash
 python build_database.py --rebuild
 ```
 
-Sau buoc nay se tao/ghi de:
+Sau bước này sẽ tạo/ghi đè:
 - `faiss_hoa.index`
 - `faiss_metadata.json`
 
-### Buoc 3: Chay chatbot
+### Bước 3: Chạy chatbot
 
 ```bash
 python -m chatbot.bot
 ```
 
-Bot se chay polling Telegram. Vao Telegram, nhan `/start` de bat dau chat.
+Bot sẽ chạy polling Telegram. Vào Telegram, nhắn `/start` để bắt đầu chat.
 
-## Lenh bo sung
+## Lệnh bổ sung
 
 Search nhanh trong terminal:
 
 ```bash
-python build_database.py --query "hoa sinh nhat" --top_k 5
+python build_database.py --query "hoa sinh nhật" --top_k 5
 ```
 
 Search interactive:
