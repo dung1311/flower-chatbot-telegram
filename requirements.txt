@@ -1,0 +1,9 @@
+beautifulsoup4
+lxml
+requests
+sentence_transformers
+numpy
+faiss-cpu
+python-dotenv
+python-telegram-bot
+google-genai
